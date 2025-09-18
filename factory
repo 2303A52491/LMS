@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Factory Method - E-Voting Example</title>
+</head>
+<body>
+  <h2>Factory Method in E-Voting System</h2>
+  <div id="output"></div>
+
+  <script>
+    // Base Class
+    class User {
+      constructor(name) {
+        this.name = name;
+      }
+      getRole() {
+        return "Generic User";
+      }
+    }
+
+    // Concrete Classes
+    class Voter extends User {
+      getRole() {
+        return "Voter - Can cast a vote securely";
+      }
+    }
+
+    class ElectionOfficer extends User {
+      getRole() {
+        return "Election Officer - Manages election process";
+      }
+    }
+
+    class Admin extends User {
+      getRole() {
+        return "Admin - Configures system, declares results";
+      }
+    }
+
+    // Factory
+    class UserFactory {
+      static createUser(type, name) {
+        switch (type) {
+          case "voter": return new Voter(name);
+          case "officer": return new ElectionOfficer(name);
+          case "admin": return new Admin(name);
+          default: throw new Error("Unknown user type");
+        }
+      }
+    }
+
+    // Client Code
+    const users = [
+      UserFactory.createUser("voter", "jyothi"),
+      UserFactory.createUser("officer", "Suchitha Reddy"),
+      UserFactory.createUser("admin", "ElectionAdmin")
+    ];
+
+    let outputDiv = document.getElementById("output");
+    users.forEach(u => {
+      outputDiv.innerHTML += `<p>${u.name} : ${u.getRole()}</p>`;
+    });
+  </script>
+</body>
+</html>
